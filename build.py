@@ -118,8 +118,7 @@ def build():
               'more resilient. A public article or podcast is part of our first-year plan.', 'evidence')
         + '<div class="sources">' + link('events.html', 'Planned discussions and sandpit')
         + link(HUB, 'Explore the national KE Hub')
-        + link(HUB+'wp-content/uploads/2026/07/Terms-of-Reference-KE-Hub-IS-8-Community-Teams-Final.pdf',
-               'Community team terms of reference (PDF)') + '</div>'
+        + '</div>'
     )
     page('about','Our remit',about+signpost())
 
