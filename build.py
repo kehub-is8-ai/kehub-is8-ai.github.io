@@ -15,7 +15,39 @@ NEWSLETTER = HUB + 'newsfeed-sign-up-consent/'
 UKRI = 'https://www.ukri.org/publications/ukri-artificial-intelligence-research-and-innovation-strategic-framework/'
 GOV = 'https://www.gov.uk/government/publications/industrial-strategy/industrial-strategy-sector-definitions-list'
 MAIL = 'mailto:kehub@bristol.ac.uk?subject=IS-8%20AI%20community'
-LINKS = [('about','Our remit'),('priorities','AI priorities'),('events','Events'),('news','News'),('join','Mailing list')]
+LINKS = [('about','Our remit'),('team','Team'),('priorities','AI priorities'),('events','Events'),('news','News'),('join','Mailing list')]
+TEAM = {
+    'Academics': [
+        ('Leonid Bogachev', 'University of Leeds · 4-Xtra Technologies',
+         'Probabilistic combinatorics and statistics.',
+         'https://eps.leeds.ac.uk/maths/staff/4008/professor-leonid-bogachev'),
+        ('Nursen Aydin', 'Warwick Business School',
+         'Operational research and machine learning for optimisation.',
+         'https://www.wbs.ac.uk/about/person/nursen-aydin'),
+        ('Luca Zanetti', 'University of Bath',
+         'Algorithms for graphs and networks.',
+         'https://researchportal.bath.ac.uk/en/persons/luca-zanetti/'),
+        ('Andrew Duncan', 'Imperial College London · Bessemer AI',
+         'Statistical machine learning.',
+         'https://profiles.imperial.ac.uk/a.duncan'),
+    ],
+    'Business': [
+        ('Milad Mirzaei', 'Metal Assemblies',
+         'Predictive analytics for production planning and maintenance.',
+         'https://uk.linkedin.com/in/milad-mirzaei-9ab54017a'),
+        ('Jeremy Bradley', 'Cambridge Spark · Fellow of the Academy for the Mathematical Sciences',
+         'Mentors executives on AI projects.',
+         'https://uk.linkedin.com/in/jeremy-bradley'),
+        ('Giles Pavey', 'Holistic AI',
+         'Data science and AI assurance.',
+         'https://uk.linkedin.com/in/giles-pavey-924426'),
+    ],
+    'KE Hub': [
+        ('Diwei Zhou', 'Loughborough University',
+         'Co-leads the KE Hub AI working group and advises BridgeAI on statistics and AI.',
+         'https://www.lboro.ac.uk/departments/maths/staff/diwei-zhou/'),
+    ],
+}
 EVENTS = [
     ('discussion', 'January 2027', 'Community discussion', 'Online · Proposed', 'Bring an AI problem from your organisation, or a mathematical approach you think the community should know about. The proposed online session is open to the UK mathematical sciences community and will help shape the March sandpit.'),
     ('sandpit', 'March 2027', 'Mathematics and AI sandpit', 'Workshop · In planning', 'We aim to hold the sandpit by 31 March. The proposed format brings people who own a practical AI challenge together with mathematical scientists to develop a challenge statement, identify partners and outline a joint project. The team will write up the challenges and project ideas in a position paper after the workshop. The date, venue and arrangements for participation are to be confirmed.'),
@@ -121,6 +153,16 @@ def build():
         + '</div>'
     )
     page('about','Our remit',about+signpost())
+
+    team = intro('KE Hub', 'IS-8 AI team', 'The people bringing mathematical research and practical AI challenges together.')
+    for group, members in TEAM.items():
+        profiles = ''.join(
+            f'<article class="story"><h3>{link(url, name)}</h3>'
+            f'<p><strong>{escape(affiliation)}</strong><br>{escape(note)}</p></article>'
+            for name, affiliation, note, url in members
+        )
+        team += section(f'<div class="issue"><h2>{escape(group)}</h2><div>{profiles}</div></div>')
+    page('team', 'IS-8 AI team', team)
 
     priorities = intro('Industrial Strategy','AI priorities','AI sits within Digital and Technologies, one of the eight growth sectors in the UK’s Modern Industrial Strategy. Its applications reach across the other seven.')
     priorities += section('<div class="copy"><h2>The eight sectors</h2><p>Advanced manufacturing, clean energy industries, creative industries, defence, digital and technologies, financial services, life sciences, and professional and business services.</p><h2>Where maths can contribute</h2><p>UK Research and Innovation (UKRI) sets out six areas for AI investment. The examples below illustrate questions researchers and partners could explore together.</p></div>')
