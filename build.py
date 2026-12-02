@@ -18,7 +18,7 @@ MAIL = 'mailto:kehub@bristol.ac.uk?subject=IS-8%20AI%20community'
 LINKS = [('about','Our remit'),('priorities','AI priorities'),('events','Events'),('news','News'),('join','Mailing list')]
 EVENTS = [
     ('discussion', 'January 2027', 'Community discussion', 'Online · Proposed', 'Bring an AI problem from your organisation, or a mathematical approach you think the community should know about. The proposed online session is open to the UK mathematical sciences community and will help shape the March sandpit.'),
-    ('sandpit', 'March 2027', 'Mathematics and AI sandpit', 'Workshop · In planning', 'We aim to hold the sandpit by 31 March. The proposed format brings people who own a practical AI challenge together with mathematical scientists to develop a challenge statement, identify partners and outline a joint project. The date, venue and arrangements for participation are to be confirmed.'),
+    ('sandpit', 'March 2027', 'Mathematics and AI sandpit', 'Workshop · In planning', 'We aim to hold the sandpit by 31 March. The proposed format brings people who own a practical AI challenge together with mathematical scientists to develop a challenge statement, identify partners and outline a joint project. The team will write up the challenges and project ideas in a position paper after the workshop. The date, venue and arrangements for participation are to be confirmed.'),
 ]
 PRIORITIES = [
     ('Foundations of AI', 'How can an AI system explain a decision, work within a limited compute budget or recognise when a person needs to intervene?', 'Optimisation and numerical analysis can help a partner reduce compute use while measuring the effect on accuracy.'),
@@ -77,7 +77,7 @@ def build():
     draw_assets(OUT)
     news = read_news()
     cards = ''.join(f'<a class="event" href="events.html#{key}"><img class="tile" src="{key}.svg" alt=""><div class="event-content"><div class="meta">{when}</div><h3>{title}</h3><div class="fine">{status}</div></div></a>' for key,when,title,status,_ in EVENTS)
-    hero = '''<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><div class="eyebrow">IS-8 AI Community</div><h1>Mathematics meets<br><em>artificial intelligence.</em></h1><p>We bring UK mathematical scientists together with people in business, industry and government to work on practical AI problems.</p><div class="actions"><a class="btn" href="about.html">Explore our remit</a><a href="priorities.html">AI priorities</a></div></div><img class="art" src="knot.svg" alt=""></div></section>'''
+    hero = '''<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><div class="eyebrow">IS-8 AI Community</div><h1>Mathematics meets<br><em>artificial intelligence.</em></h1><p>We bring UK mathematical scientists together with businesses, charities and public bodies to identify AI problems they can tackle together and find support for the work.</p><div class="actions"><a class="btn" href="about.html">Explore our remit</a><a href="priorities.html">AI priorities</a></div></div><img class="art" src="knot.svg" alt=""></div></section>'''
     home_events = section('<div class="section-title"><h2>Planned events</h2>'+link('events.html','View programme')+'</div><div class="cards">'+cards+'</div>')
     latest = ''
     if news:
@@ -85,9 +85,42 @@ def build():
         latest = section(f'<div class="issue"><div><div class="eyebrow">Community news</div><p class="fine">{day}</p></div><div><h3><a href="news.html#{slug}">{title}</a></h3><p>{paras[0]}</p></div></div>')
     page('index','Home',hero+home_events+latest+signpost())
 
-    about = intro('The community team','Our remit','We help turn a practical AI question into a problem that a mathematical scientist and a partner organisation can tackle together.')
-    about += section('''<div class="copy"><h2>The national KE Hub</h2><p>The UK Knowledge Exchange Hub for Mathematical Sciences is hosted by the University of Bristol. It connects researchers with businesses, public bodies and other organisations across the UK. Its schemes include triage workshops, working groups and short collaborative projects.</p><h2>What knowledge exchange looks like</h2><p>A manufacturer might have a model for detecting faults and a question about whether it can trust the model on a new production line. The manufacturer brings the operating conditions and the cost of a missed fault. A statistician brings ways to quantify uncertainty. Together they can design a test, agree what evidence would justify deployment and identify the measurements they still need.</p></div>''')
-    about += section(row('Partnerships','Bring people together','We convene community discussions and a sandpit where partners can bring problems, researchers can contribute methods and teams can develop project ideas.','partnerships')+row('Opportunities','Find routes to collaboration','We circulate relevant calls, identify gaps and connect teams to KE Hub schemes or suitable funding routes.','opportunities')+row('Evidence','Explain where mathematics contributes','Our first-year plan includes a sandpit position paper, a strategy note and briefings for researchers and partners. We also plan a public piece with the Academy for the Mathematical Sciences.','evidence')+'<div class="sources">'+link(HUB,'Explore the national KE Hub')+link(HUB+'wp-content/uploads/2026/07/Terms-of-Reference-KE-Hub-IS-8-Community-Teams-Final.pdf','Community team terms of reference (PDF)')+'</div>')
+    about = intro(
+        'The community team', 'Our remit',
+        'We help UK mathematical scientists and people in business, industry, charities and government '
+        'identify AI challenges where mathematics can make a difference. We introduce potential partners and help them '
+        'find a way to fund the work.'
+    )
+    about += section(
+        '<div class="copy"><h2>Who we are</h2>'
+        '<p>We are the AI community team of the UK Knowledge Exchange Hub for Mathematical Sciences, '
+        'hosted by the University of Bristol. The Hub’s community teams bring together volunteers and '
+        'share leadership between a mathematical scientist and a co-chair from a partner sector. '
+        'A member of the Hub’s management team helps connect this work with the wider network.</p></div>'
+    )
+    about += section(
+        row('Partnerships', 'Find the question and the people to tackle it',
+            'A manufacturer might ask whether a fault detector trained on one production line can be trusted on another. '
+            'The engineers know which faults matter and what it costs to miss one. A statistician can help design a test '
+            'and quantify what the results tell them. We convene community discussions so that people with questions '
+            'like this can meet researchers and build on work already under way.', 'partnerships')
+        + row('Opportunities', 'Help partners find funding',
+              'We share emerging funding calls, flag gaps in support and help people with complementary skills '
+              'form teams to bid. Sometimes a KE Hub workshop, working group or short project is a useful first step.', 'opportunities')
+        + row('Sandpit', 'Develop ideas for joint projects',
+              'Our AI sandpit is a working meeting where partners bring challenges and researchers help shape them '
+              'into project ideas. We will draw up a position paper afterwards setting out the questions participants '
+              'identify and where there is scope for joint work.', 'sandpit')
+        + row('Evidence', 'Show where mathematics makes a difference',
+              'We write strategy notes and brief researchers and partner organisations on what we learn. '
+              'With the Academy for the Mathematical Sciences, we explain how mathematics can help the UK make '
+              'progress on its Industrial Strategy priorities, from improving productivity to making AI systems '
+              'more resilient. A public article or podcast is part of our first-year plan.', 'evidence')
+        + '<div class="sources">' + link('events.html', 'Planned discussions and sandpit')
+        + link(HUB, 'Explore the national KE Hub')
+        + link(HUB+'wp-content/uploads/2026/07/Terms-of-Reference-KE-Hub-IS-8-Community-Teams-Final.pdf',
+               'Community team terms of reference (PDF)') + '</div>'
+    )
     page('about','Our remit',about+signpost())
 
     priorities = intro('Industrial Strategy','AI priorities','AI sits within Digital and Technologies, one of the eight growth sectors in the UK’s Modern Industrial Strategy. Its applications reach across the other seven.')
